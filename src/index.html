@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Professores - SPA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Portal Acadêmico</h2>
+    <ul>
+        <li><a href="#" onclick="showPage('home')">Início</a></li>
+        <li><a href="#" onclick="showPage('prof1')">Prof. Marcos (Backend)</a></li>
+        <li><a href="#" onclick="showPage('prof2')">Profa. Elena (Banco de Dados)</a></li>
+        <li><a href="#" onclick="showPage('prof3')">Prof. Thiago (Sistemas)</a></li>
+    </ul>
+</nav>
+
+<main id="content">
+    <section id="home" class="page active">
+        <h1>Bem-vindo ao Portal de Professores</h1>
+        <p>Utilize o menu de navegação acima para acessar a página de cada professor, visualizar as disciplinas lecionadas e entrar em contato.</p>
+    </section>
+
+    <section id="prof1" class="page">
+        <h1>Prof. Marcos Roberto</h1>
+        <div class="disciplinas">
+            <h3>Disciplinas Lecionadas:</h3>
+            <ul>
+                <li><strong>Desenvolvimento Backend (Java/Spring Boot)</strong> - Curso de Sistemas - 5º Semestre</li>
+                <li><strong>Lógica de Programação</strong> - Curso de Sistemas - 1º Semestre</li>
+            </ul>
+        </div>
+        <div class="contato-form">
+            <h3>Entrar em Contato</h3>
+            <form onsubmit="handleFormSubmit(event, 'Prof. Marcos Roberto')">
+                <label>Nome do Aluno:</label>
+                <input type="text" name="nome" required>
+
+                <label>Assunto:</label>
+                <input type="text" name="assunto" required>
+
+                <label>Mensagem:</label>
+                <textarea name="mensagem" rows="4" required></textarea>
+
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="prof2" class="page">
+        <h1>Profa. Elena Silva</h1>
+        <div class="disciplinas">
+            <h3>Disciplinas Lecionadas:</h3>
+            <ul>
+                <li><strong>Banco de Dados 2 (PostgreSQL)</strong> - Curso de Sistemas - 4º Semestre</li>
+                <li><strong>Modelagem de Dados</strong> - Curso de Sistemas - 3º Semestre</li>
+            </ul>
+        </div>
+        <div class="contato-form">
+            <h3>Entrar em Contato</h3>
+            <form onsubmit="handleFormSubmit(event, 'Profa. Elena Silva')">
+                <label>Nome do Aluno:</label>
+                <input type="text" name="nome" required>
+
+                <label>Assunto:</label>
+                <input type="text" name="assunto" required>
+
+                <label>Mensagem:</label>
+                <textarea name="mensagem" rows="4" required></textarea>
+
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="prof3" class="page">
+        <h1>Prof. Thiago Almeida</h1>
+        <div class="disciplinas">
+            <h3>Disciplinas Lecionadas:</h3>
+            <ul>
+                <li><strong>Análise e Projeto de Sistemas (APS)</strong> - Curso de Sistemas - 4º Semestre</li>
+                <li><strong>Engenharia de Requisitos</strong> - Curso de Sistemas - 3º Semestre</li>
+                <li><strong>Sociedade e Informática</strong> - Curso de Sistemas - 1º Semestre</li>
+            </ul>
+        </div>
+        <div class="contato-form">
+            <h3>Entrar em Contato</h3>
+            <form onsubmit="handleFormSubmit(event, 'Prof. Thiago Almeida')">
+                <label>Nome do Aluno:</label>
+                <input type="text" name="nome" required>
+
+                <label>Assunto:</label>
+                <input type="text" name="assunto" required>
+
+                <label>Mensagem:</label>
+                <textarea name="mensagem" rows="4" required></textarea>
+
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<div id="contatoModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Contato Enviado com Sucesso!</h2>
+        <hr>
+        <p><strong>Destinatário:</strong> <span id="modal-prof"></span></p>
+        <p><strong>Aluno:</strong> <span id="modal-nome"></span></p>
+        <p><strong>Assunto:</strong> <span id="modal-assunto"></span></p>
+        <p><strong>Mensagem:</strong></p>
+        <p id="modal-mensagem" class="msg-box"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
